@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.375rem;
+    /* Dark cyber teal theme */
+    --background: 0.14 0.04 195;
+    --foreground: 0.97 0.02 190;
+    --card: 0.18 0.038 193;
+    --card-foreground: 0.97 0.02 190;
+    --popover: 0.18 0.038 193;
+    --popover-foreground: 0.97 0.02 190;
+    --primary: 0.83 0.17 174;
+    --primary-foreground: 0.12 0.04 195;
+    --secondary: 0.22 0.045 193;
+    --secondary-foreground: 0.97 0.02 190;
+    --muted: 0.2 0.04 193;
+    --muted-foreground: 0.65 0.04 185;
+    --accent: 0.42 0.085 183;
+    --accent-foreground: 0.97 0.02 190;
+    --destructive: 0.65 0.22 25;
+    --destructive-foreground: 0.97 0 0;
+    --border: 0.32 0.06 183;
+    --input: 0.22 0.045 193;
+    --ring: 0.83 0.17 174;
+    --chart-1: 0.83 0.17 174;
+    --chart-2: 0.65 0.14 185;
+    --chart-3: 0.5 0.1 190;
+    --chart-4: 0.75 0.15 168;
+    --chart-5: 0.9 0.12 172;
+    --sidebar: 0.16 0.04 195;
+    --sidebar-foreground: 0.97 0.02 190;
+    --sidebar-primary: 0.83 0.17 174;
+    --sidebar-primary-foreground: 0.12 0.04 195;
+    --sidebar-accent: 0.22 0.045 193;
+    --sidebar-accent-foreground: 0.97 0.02 190;
+    --sidebar-border: 0.32 0.06 183;
+    --sidebar-ring: 0.83 0.17 174;
+    /* Custom cyber tokens */
+    --cyber-glow: 0.83 0.17 174;
+    --cyber-dim: 0.42 0.085 183;
+    --cyber-border: 0.32 0.06 183;
+    --cyber-bg-card: 0.18 0.038 193;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Figtree", sans-serif;
+    background: linear-gradient(
+      135deg,
+      oklch(0.12 0.04 195) 0%,
+      oklch(0.16 0.045 196) 100%
+    );
+    min-height: 100vh;
+  }
+}
+
+/* Cyber glow utilities */
+.glow-text {
+  text-shadow: 0 0 20px oklch(0.83 0.17 174 / 0.7), 0 0 40px
+    oklch(0.83 0.17 174 / 0.3);
+}
+
+.glow-border {
+  box-shadow: 0 0 15px oklch(0.83 0.17 174 / 0.2), inset 0 0 15px
+    oklch(0.83 0.17 174 / 0.03);
+}
+
+.glow-border-hover:hover {
+  box-shadow: 0 0 25px oklch(0.83 0.17 174 / 0.35), inset 0 0 20px
+    oklch(0.83 0.17 174 / 0.05);
+  border-color: oklch(0.83 0.17 174 / 0.6);
+}
+
+.cyber-grid-bg {
+  background-image: linear-gradient(
+      oklch(0.83 0.17 174 / 0.04) 1px,
+      transparent 1px
+    ), linear-gradient(90deg, oklch(0.83 0.17 174 / 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.terminal-header {
+  background: oklch(0.22 0.05 183);
+  border-bottom: 1px solid oklch(0.32 0.06 183);
+}
+
+.scanline {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    oklch(0.83 0.17 174 / 0.015) 2px,
+    oklch(0.83 0.17 174 / 0.015) 4px
+  );
+  pointer-events: none;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-anim {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px oklch(0.83 0.17 174 / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px oklch(0.83 0.17 174 / 0.6), 0 0 80px
+      oklch(0.83 0.17 174 / 0.2);
+  }
+}
+
+.glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.typing-effect {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 3s steps(40, end) forwards;
+}
